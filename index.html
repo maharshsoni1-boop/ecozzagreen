@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecozza Green — Mobile Septic Waste Treatment | Wetcoal</title>
+  <meta name="description" content="Ecozza Green converts septic tank waste into biochar and clean water — on-site, using our mobile treatment unit. Zero landfill. Book a free assessment.">
+  
+  <!-- Favicon / Meta Tags -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234ADE80' stroke-width='2'%3E%3Cpolygon points='12 2 2 7 12 12 22 7 12 2'/%3E%3Cpolyline points='2 17 12 22 22 17'/%3E%3Cpolyline points='2 12 12 17 22 12'/%3E%3C/svg%3E">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgPrimary: '#0A0A0A',
+            bgSecondary: '#111111',
+            surfaceCard: '#1A1A1A',
+            borderLine: '#2A2A2A',
+            textPrimary: '#FFFFFF',
+            textSecondary: '#A1A1A1',
+            textMuted: '#525252',
+            accentGreen: '#4ADE80',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- GSAP CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bgPrimary text-textSecondary font-sans selection:bg-accentGreen selection:text-bgPrimary">
+
+  <!-- NAVBAR -->
+  <header id="navbar" class="fixed top-0 left-0 w-full z-50 border-b border-transparent transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center space-x-2 text-xl font-bold tracking-tight text-white select-none">
+        <span class="text-white">Ecozza</span><span class="text-accentGreen">Green</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+        <a href="#problem" class="hover:text-white transition-colors duration-200">Problem</a>
+        <a href="#solution" class="hover:text-white transition-colors duration-200">Solution</a>
+        <a href="#process" class="hover:text-white transition-colors duration-200">Process</a>
+        <a href="#about-wetcoal" class="hover:text-white transition-colors duration-200">About</a>
+        <a href="#contact" class="hover:text-white transition-colors duration-200">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="hidden md:flex items-center">
+        <a href="#contact" class="px-5 py-2.5 bg-accentGreen text-bgPrimary text-sm font-bold rounded border border-accentGreen hover:bg-transparent hover:text-accentGreen transition-all duration-300 shadow-[0_0_12px_rgba(74,222,128,0.15)] hover:shadow-[0_0_20px_rgba(74,222,128,0.4)]">
+          Book Assessment
+        </a>
+      </div>
+
+      <!-- Hamburger Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden flex flex-col justify-between w-6 h-4 text-white focus:outline-none z-50" aria-label="Toggle Mobile Menu">
+        <span class="w-full h-0.5 bg-white transition-transform duration-300 origin-top-left"></span>
+        <span class="w-full h-0.5 bg-white transition-opacity duration-300"></span>
+        <span class="w-full h-0.5 bg-white transition-transform duration-300 origin-bottom-left"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Drawer Overlay -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 w-full h-screen bg-bgPrimary/95 backdrop-blur-xl z-40 transform translate-x-full transition-transform duration-500 ease-out flex flex-col justify-center px-8 md:hidden">
+      <nav class="flex flex-col space-y-6 text-2xl font-bold text-white mb-8">
+        <a href="#problem" class="hover:text-accentGreen transition-colors duration-200 mobile-nav-link">Problem</a>
+        <a href="#solution" class="hover:text-accentGreen transition-colors duration-200 mobile-nav-link">Solution</a>
+        <a href="#process" class="hover:text-accentGreen transition-colors duration-200 mobile-nav-link">Process</a>
+        <a href="#about-wetcoal" class="hover:text-accentGreen transition-colors duration-200 mobile-nav-link">About</a>
+        <a href="#contact" class="hover:text-accentGreen transition-colors duration-200 mobile-nav-link">Contact</a>
+      </nav>
+      <div>
+        <a href="#contact" class="inline-block px-8 py-3 bg-accentGreen text-bgPrimary font-bold rounded border border-accentGreen hover:bg-transparent hover:text-accentGreen transition-all duration-300 mobile-nav-link">
+          Book Assessment
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="relative min-h-screen flex flex-col justify-between pt-32 pb-16 overflow-hidden">
+    <!-- Interactive Background Grid Canvas -->
+    <canvas id="canvas-dot-grid" class="absolute inset-0 w-full h-full"></canvas>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 w-full flex-grow flex flex-col justify-center">
+      <!-- Live Indicator Badge -->
+      <div class="flex mb-6 opacity-0 translate-y-4" id="hero-badge">
+        <div class="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-bgSecondary border border-borderLine text-xs font-mono text-textPrimary hover:border-textMuted transition-colors duration-300 select-none">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accentGreen opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-accentGreen"></span>
+          </span>
+          <span class="text-textMuted">⬡</span>
+          <span>Backed by Wetcoal Pvt Ltd</span>
+          <span class="text-accentGreen">→</span>
+        </div>
+      </div>
+
+      <!-- Main Headline (Massive, staggered lines) -->
+      <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.05] max-w-4xl select-none mb-6">
+        <span class="block overflow-hidden py-1"><span class="block hero-reveal-line opacity-0 translate-y-full">Septic Waste.</span></span>
+        <span class="block overflow-hidden py-1"><span class="block hero-reveal-line opacity-0 translate-y-full">Converted On-Site.</span></span>
+        <span class="block overflow-hidden py-1"><span class="block hero-reveal-line opacity-0 translate-y-full"><span class="text-accentGreen">Zero</span> to Landfill.</span></span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p id="hero-subheadline" class="text-lg md:text-xl text-textSecondary max-w-2xl leading-relaxed mb-8 opacity-0 translate-y-6">
+        We bring a mobile treatment plant to your location and convert septic tank waste into biochar and clean water — right where it sits. No illegal dumping. No tanker to nowhere. No environmental damage.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div id="hero-ctas" class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-4 sm:space-y-0 sm:space-x-4 max-w-md sm:max-w-none mb-16 opacity-0 translate-y-6">
+        <a href="#contact" class="px-8 py-4 bg-accentGreen text-bgPrimary font-bold rounded text-center btn-glow-pulse">
+          Book Free Assessment
+        </a>
+        <a href="#solution" class="px-8 py-4 bg-transparent text-white font-bold rounded border border-borderLine text-center hover:border-white hover:bg-white/5 transition-all duration-300">
+          See How It Works
+        </a>
+      </div>
+    </div>
+
+    <!-- Infinite Scroll Marquee Ticker -->
+    <div class="relative z-10 w-full border-t border-b border-borderLine bg-bgSecondary py-4 mb-12">
+      <div class="marquee-container font-mono text-xs font-bold text-textPrimary tracking-widest uppercase">
+        <div class="marquee-content gap-16 pr-16 select-none">
+          <span>Biochar Production &nbsp;◆&nbsp; Zero Landfill &nbsp;◆&nbsp; On-Site Treatment &nbsp;◆&nbsp; Mobile Technology &nbsp;◆&nbsp; Circular Economy &nbsp;◆&nbsp; Carbon Credits &nbsp;◆&nbsp; Wetcoal R&D &nbsp;◆&nbsp; Septic Waste Converted</span>
+          <span>Biochar Production &nbsp;◆&nbsp; Zero Landfill &nbsp;◆&nbsp; On-Site Treatment &nbsp;◆&nbsp; Mobile Technology &nbsp;◆&nbsp; Circular Economy &nbsp;◆&nbsp; Carbon Credits &nbsp;◆&nbsp; Wetcoal R&D &nbsp;◆&nbsp; Septic Waste Converted</span>
+        </div>
+        <div class="marquee-content gap-16 pr-16 select-none">
+          <span>Biochar Production &nbsp;◆&nbsp; Zero Landfill &nbsp;◆&nbsp; On-Site Treatment &nbsp;◆&nbsp; Mobile Technology &nbsp;◆&nbsp; Circular Economy &nbsp;◆&nbsp; Carbon Credits &nbsp;◆&nbsp; Wetcoal R&D &nbsp;◆&nbsp; Septic Waste Converted</span>
+          <span>Biochar Production &nbsp;◆&nbsp; Zero Landfill &nbsp;◆&nbsp; On-Site Treatment &nbsp;◆&nbsp; Mobile Technology &nbsp;◆&nbsp; Circular Economy &nbsp;◆&nbsp; Carbon Credits &nbsp;◆&nbsp; Wetcoal R&D &nbsp;◆&nbsp; Septic Waste Converted</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat Blocks -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 w-full grid grid-cols-1 md:grid-cols-3 gap-8 pt-4">
+      <div class="border-l border-borderLine pl-6 py-2">
+        <div class="text-4xl font-mono font-bold text-white mb-1"><span class="stats-counter" data-target="1" data-suffix="–3 months">0</span></div>
+        <div class="text-xs font-mono text-textMuted uppercase tracking-wider mb-1">Fill frequency</div>
+        <p class="text-sm text-textSecondary">of average septic tank</p>
+      </div>
+      <div class="border-l border-borderLine pl-6 py-2">
+        <div class="text-4xl font-mono font-bold text-white mb-1"><span class="stats-counter" data-target="2" data-suffix=" outputs">0</span></div>
+        <div class="text-xs font-mono text-textMuted uppercase tracking-wider mb-1">Biochar + Water</div>
+        <p class="text-sm text-textSecondary">from every single job</p>
+      </div>
+      <div class="border-l border-borderLine pl-6 py-2">
+        <div class="text-4xl font-mono font-bold text-white mb-1"><span class="stats-counter" data-target="0" data-suffix=" landfill">0</span></div>
+        <div class="text-xs font-mono text-textMuted uppercase tracking-wider mb-1">Per job completed</div>
+        <p class="text-sm text-textSecondary">environmental impact</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 — THE PROBLEM -->
+  <section id="problem" class="relative py-24 bg-bgPrimary overflow-hidden border-t border-borderLine">
+    <!-- Decorative Watermark Index -->
+    <div class="absolute -left-10 top-1/2 -translate-y-1/2 text-[15rem] md:text-[24rem] font-extrabold text-bgSecondary select-none pointer-events-none z-0 tracking-tighter opacity-40 leading-none">
+      01
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mb-16">
+        <div class="text-xs font-mono text-accentGreen uppercase tracking-widest mb-4">// THE PROBLEM</div>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-white leading-tight mb-6 animate-reveal">
+          Millions of Septic Tanks.<br>No Treatment Infrastructure.
+        </h2>
+        <p class="text-lg text-textSecondary leading-relaxed">
+          In most of India, septic tanks are completely disconnected from sewage treatment plants. Every 1 to 3 months they fill. A tanker arrives. And that waste quietly gets dumped into open land, rivers, and groundwater — with no accountability. Soil gets contaminated. Water tables get poisoned. And nothing changes, because there has been no real alternative. Until now.
+        </p>
+      </div>
+
+      <!-- Problem Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-surfaceCard border border-borderLine rounded-lg p-8 card-hover-effect flex flex-col justify-between min-h-[300px]">
+          <div>
+            <div class="w-12 h-12 rounded bg-accentGreen/10 border border-accentGreen/20 flex items-center justify-center text-accentGreen mb-6">
+              <i data-lucide="truck"></i>
+            </div>
+            <div class="text-5xl font-extrabold text-white mb-2 tracking-tight">80%+</div>
+            <div class="text-sm font-mono text-accentGreen uppercase tracking-wider mb-3">of collected septic waste</div>
+          </div>
+          <p class="text-sm text-textSecondary leading-relaxed">
+            Never reaches treatment. It is dumped in open land, fields, and water bodies illegally with no consequence.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-surfaceCard border border-borderLine rounded-lg p-8 card-hover-effect flex flex-col justify-between min-h-[300px]">
+          <div>
+            <div class="w-12 h-12 rounded bg-accentGreen/10 border border-accentGreen/20 flex items-center justify-center text-accentGreen mb-6">
+              <i data-lucide="git-pull-request"></i>
+            </div>
+            <div class="text-5xl font-extrabold text-white mb-2 tracking-tight">Crores</div>
+            <div class="text-sm font-mono text-accentGreen uppercase tracking-wider mb-3">of homes with no STP</div>
+          </div>
+          <p class="text-sm text-textSecondary leading-relaxed">
+            Vast semi-urban and rural India has zero sewage infrastructure — and no timeline or plan to get it.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-surfaceCard border border-borderLine rounded-lg p-8 card-hover-effect flex flex-col justify-between min-h-[300px]">
+          <div>
+            <div class="w-12 h-12 rounded bg-accentGreen/10 border border-accentGreen/20 flex items-center justify-center text-accentGreen mb-6">
+              <i data-lucide="droplet"></i>
+            </div>
+            <div class="text-5xl font-extrabold text-white mb-2 tracking-tight">Decades</div>
+            <div class="text-sm font-mono text-accentGreen uppercase tracking-wider mb-3">for contaminated water</div>
+          </div>
+          <p class="text-sm text-textSecondary leading-relaxed">
+            Required for poisoned groundwater aquifers to recover. The environmental damage is long-lasting and largely invisible.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 — THE SOLUTION -->
+  <section id="solution" class="relative py-24 bg-bgSecondary overflow-hidden border-t border-borderLine">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mb-16">
+        <div class="text-xs font-mono text-accentGreen uppercase tracking-widest mb-4">// OUR SOLUTION</div>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-white leading-tight mb-6 animate-reveal">
+          We Bring the Plant<br>to the Problem.
+        </h2>
+        <p class="text-lg text-textSecondary leading-relaxed">
+          Ecozza Green operates a fully equipped mobile treatment unit. It drives to your location. Processes everything on-site. And leaves behind two usable outputs instead of an environmental problem.
+        </p>
+      </div>
+
+      <!-- Two-Column Flow Layout -->
+      <div class="relative grid grid-cols-1 lg:grid-cols-[1fr_80px_1fr] gap-8 items-center mb-16">
+        <!-- Input Column -->
+        <div class="bg-surfaceCard border border-borderLine rounded-lg p-8 card-hover-effect">
+          <div class="flex items-center justify-between border-b border-borderLine pb-4 mb-6">
+            <span class="text-xs font-mono text-textMuted">// INPUT MATERIAL</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-textMuted/10 text-textSecondary border border-borderLine">RAW SLUDGE</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-4">Septic Tank Sludge</h3>
+          <p class="text-sm text-textSecondary leading-relaxed mb-6">
+            Liquid and solid waste of any raw organic composition extracted directly from your septic system.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-3 py-1 text-xs font-mono bg-bgPrimary border border-borderLine text-textSecondary rounded">Plastic traces</span>
+            <span class="px-3 py-1 text-xs font-mono bg-bgPrimary border border-borderLine text-textSecondary rounded">Paper fibers</span>
+            <span class="px-3 py-1 text-xs font-mono bg-bgPrimary border border-borderLine text-textSecondary rounded">Organic matter</span>
+            <span class="px-3 py-1 text-xs font-mono bg-bgPrimary border border-borderLine text-textSecondary rounded">Wastewater</span>
+          </div>
+        </div>
+
+        <!-- Flow Animation Connector (Desktop) -->
+        <div class="hidden lg:flex flex-col items-center justify-center h-full relative">
+          <svg class="w-full h-24 overflow-visible" viewBox="0 0 80 96">
+            <!-- Background Arrow Path -->
+            <path d="M 0,48 L 80,48" stroke="#2A2A2A" stroke-width="2" fill="none" />
+            <!-- Active Drawing Arrow Path -->
+            <path id="flow-arrow-path" d="M 0,48 L 80,48" stroke="#4ADE80" stroke-width="2" fill="none" stroke-dasharray="8 6" />
+            <!-- Arrow head -->
+            <polygon points="76,44 82,48 76,52" fill="#4ADE80" />
+          </svg>
+        </div>
+
+        <!-- Flow Animation Connector (Mobile) -->
+        <div class="flex lg:hidden justify-center items-center py-4">
+          <svg class="h-16 w-12 overflow-visible" viewBox="0 0 48 64">
+            <path d="M 24,0 L 24,64" stroke="#4ADE80" stroke-width="2" fill="none" stroke-dasharray="6 6" />
+            <polygon points="20,58 24,64 28,58" fill="#4ADE80" />
+          </svg>
+        </div>
+
+        <!-- Outputs Column -->
+        <div class="flex flex-col space-y-6">
+          <!-- Output 1 -->
+          <div class="bg-surfaceCard border border-borderLine rounded-lg p-6 card-hover-effect relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-borderLine pb-3 mb-4">
+              <span class="text-xs font-mono text-accentGreen">// OUTPUT 01</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-accentGreen/10 text-accentGreen border border-accentGreen/20">BIOCHAR</span>
+            </div>
+            <h4 class="text-lg font-bold text-white mb-2">Biochar</h4>
+            <p class="text-xs text-textSecondary leading-relaxed mb-4">
+              A carbon-rich solid material. Improves soil structure, water retention, and nutrient absorption. Ready for gardening, terrace farming, and agriculture.
+            </p>
+            <div class="inline-block px-2.5 py-1 text-[10px] font-mono bg-accentGreen text-bgPrimary font-bold rounded">
+              Usable immediately
+            </div>
+          </div>
+
+          <!-- Output 2 -->
+          <div class="bg-surfaceCard border border-borderLine rounded-lg p-6 card-hover-effect relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-borderLine pb-3 mb-4">
+              <span class="text-xs font-mono text-accentGreen">// OUTPUT 02</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-accentGreen/10 text-accentGreen border border-accentGreen/20">WATER</span>
+            </div>
+            <h4 class="text-lg font-bold text-white mb-2">Treated Water</h4>
+            <p class="text-xs text-textSecondary leading-relaxed mb-4">
+              Recovered liquid, safe for garden irrigation, plant watering, landscaping, and general non-potable on-site utility needs.
+            </p>
+            <div class="inline-block px-2.5 py-1 text-[10px] font-mono border border-accentGreen text-accentGreen font-bold rounded">
+              Zero discharge waste
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Centered Statement -->
+      <div class="border border-borderLine bg-bgPrimary p-8 md:p-12 rounded-lg text-center max-w-4xl mx-auto">
+        <span class="text-accentGreen text-4xl font-serif block mb-4 select-none">“</span>
+        <p class="text-xl md:text-2xl text-white italic font-light leading-relaxed mb-4">
+          The waste does not leave your site as a problem. It leaves as a product.
+        </p>
+        <span class="text-accentGreen text-4xl font-serif block select-none">”</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 — HOW IT WORKS -->
+  <section id="process" class="relative py-24 bg-bgPrimary overflow-hidden border-t border-borderLine">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mb-20">
+        <div class="text-xs font-mono text-accentGreen uppercase tracking-widest mb-4">// THE PROCESS</div>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-white leading-tight animate-reveal">
+          Four Steps. One Visit. Done.
+        </h2>
+      </div>
+
+      <!-- Timeline Wrapper -->
+      <div class="relative mb-20">
+        <!-- SVG connecting path (drawn on scroll) -->
+        <svg id="timeline-svg" class="hidden md:block">
+          <!-- Background static line -->
+          <path id="timeline-path-bg" class="timeline-path-bg" d="M 0,0 L 0,0" />
+          <!-- Active scroll-drawn line -->
+          <path id="timeline-path-active" class="timeline-path-active" d="M 0,0 L 0,0" />
+        </svg>
+
+        <!-- Timeline Steps Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
+          <!-- Step 01 -->
+          <div class="timeline-step flex flex-col items-start bg-bgPrimary/50 backdrop-blur-sm p-6 rounded-lg border border-borderLine card-hover-effect">
+            <div class="w-10 h-10 rounded bg-accentGreen/10 border border-accentGreen/20 flex items-center justify-center text-accentGreen mb-4 font-mono text-sm font-bold z-10">
+              01
+            </div>
+            <div class="flex items-center space-x-2 text-white font-bold mb-3">
+              <i data-lucide="calendar" class="w-4 h-4 text-accentGreen"></i>
+              <span>Book</span>
+            </div>
+            <p class="text-sm text-textSecondary leading-relaxed">
+              Fill the assessment form. Share your location and tank size. Our team calls you within 24 hours.
+            </p>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="timeline-step flex flex-col items-start bg-bgPrimary/50 backdrop-blur-sm p-6 rounded-lg border border-borderLine card-hover-effect">
+            <div class="w-10 h-10 rounded bg-accentGreen/10 border border-accentGreen/20 flex items-center justify-center text-accentGreen mb-4 font-mono text-sm font-bold z-10">
+              02
+            </div>
+            <div class="flex items-center space-x-2 text-white font-bold mb-3">
+              <i data-lucide="clipboard" class="w-4 h-4 text-accentGreen"></i>
+              <span>Assess</span>
+            </div>
+            <p class="text-sm text-textSecondary leading-relaxed">
+              We visit your site. Inspect the tank. Give you a clear quote and schedule. No obligation whatsoever.
+            </p>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="timeline-step flex flex-col items-start bg-bgPrimary/50 backdrop-blur-sm p-6 rounded-lg border border-borderLine card-hover-effect">
+            <div class="w-10 h-10 rounded bg-accentGreen/10 border border-accentGreen/20 flex items-center justify-center text-accentGreen mb-4 font-mono text-sm font-bold z-10">
+              03
+            </div>
+            <div class="flex items-center space-x-2 text-white font-bold mb-3">
+              <i data-lucide="truck" class="w-4 h-4 text-accentGreen"></i>
+              <span>Arrive</span>
+            </div>
+            <p class="text-sm text-textSecondary leading-relaxed">
+              Our mobile treatment unit arrives at the scheduled time. Setup takes minutes. No site disruption.
+            </p>
+          </div>
+
+          <!-- Step 04 -->
+          <div class="timeline-step flex flex-col items-start bg-bgPrimary/50 backdrop-blur-sm p-6 rounded-lg border border-borderLine card-hover-effect">
+            <div class="w-10 h-10 rounded bg-accentGreen/10 border border-accentGreen/20 flex items-center justify-center text-accentGreen mb-4 font-mono text-sm font-bold z-10">
+              04
+            </div>
+            <div class="flex items-center space-x-2 text-white font-bold mb-3">
+              <i data-lucide="refresh-cw" class="w-4 h-4 text-accentGreen"></i>
+              <span>Convert</span>
+            </div>
+            <p class="text-sm text-textSecondary leading-relaxed">
+              Waste is processed on-site. You receive biochar and treated water. Zero goes to landfill.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spec Banner Box -->
+      <div class="border border-borderLine bg-bgSecondary rounded p-6">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono text-textMuted tracking-wider uppercase">
+          <div class="flex items-center space-x-2">
+            <span class="text-accentGreen">⚡</span>
+            <span>Average job time: 2–4 hours</span>
+          </div>
+          <div class="hidden md:block text-borderLine">|</div>
+          <div class="flex items-center space-x-2">
+            <span class="text-accentGreen">⬡</span>
+            <span>No infrastructure required</span>
+          </div>
+          <div class="hidden md:block text-borderLine">|</div>
+          <div class="flex items-center space-x-2">
+            <span class="text-accentGreen">✓</span>
+            <span>Available across Gujarat</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 — WHO WE SERVE -->
+  <section class="relative py-24 bg-bgSecondary overflow-hidden border-t border-borderLine">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mb-16">
+        <div class="text-xs font-mono text-accentGreen uppercase tracking-widest mb-4">// WHO IT'S FOR</div>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-white leading-tight animate-reveal">
+          If You Have a Septic Tank<br>and No STP. This Is for You.
+        </h2>
+      </div>
+
+      <!-- 2x2 Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-surfaceCard border border-borderLine rounded-lg p-8 serve-card-hover min-h-[200px] flex flex-col justify-between">
+          <div class="flex items-start justify-between mb-4">
+            <h3 class="text-xl font-bold text-white">Residential Homes</h3>
+            <div class="text-accentGreen">
+              <i data-lucide="home"></i>
+            </div>
+          </div>
+          <p class="text-sm text-textSecondary leading-relaxed">
+            Independent houses, bungalows, and private estates with dedicated tanks that fill every 1 to 3 months.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-surfaceCard border border-borderLine rounded-lg p-8 serve-card-hover min-h-[200px] flex flex-col justify-between">
+          <div class="flex items-start justify-between mb-4">
+            <h3 class="text-xl font-bold text-white">Housing Societies</h3>
+            <div class="text-accentGreen">
+              <i data-lucide="building-2"></i>
+            </div>
+          </div>
+          <p class="text-sm text-textSecondary leading-relaxed">
+            Large residential apartment complexes, co-op societies with shared systems, high usage, and recurring emptying needs.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-surfaceCard border border-borderLine rounded-lg p-8 serve-card-hover min-h-[200px] flex flex-col justify-between">
+          <div class="flex items-start justify-between mb-4">
+            <h3 class="text-xl font-bold text-white">Commercial Properties</h3>
+            <div class="text-accentGreen">
+              <i data-lucide="briefcase"></i>
+            </div>
+          </div>
+          <p class="text-sm text-textSecondary leading-relaxed">
+            Hotels, resorts, commercial offices, and retail spaces in off-grid zones requiring compliant, high-tech waste handling.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-surfaceCard border border-borderLine rounded-lg p-8 serve-card-hover min-h-[200px] flex flex-col justify-between">
+          <div class="flex items-start justify-between mb-4">
+            <h3 class="text-xl font-bold text-white">Institutions</h3>
+            <div class="text-accentGreen">
+              <i data-lucide="graduation-cap"></i>
+            </div>
+          </div>
+          <p class="text-sm text-textSecondary leading-relaxed">
+            Schools, hospitals, industrial workshops, and campuses located in suburban or rural regions lacking a municipal STP connection.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6 — WHY ECOZZA GREEN -->
+  <section class="relative py-24 bg-bgPrimary overflow-hidden border-t border-borderLine">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="max-w-3xl mb-16">
+        <div class="text-xs font-mono text-accentGreen uppercase tracking-widest mb-4">// WHY US</div>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-white leading-tight animate-reveal">
+          Not a Tanker Service.<br>A Technology Company.
+        </h2>
+      </div>
+
+      <!-- Horizontal rows -->
+      <div class="flex flex-col border-t border-borderLine">
+        <!-- Row 1 -->
+        <div class="why-us-row group grid grid-cols-1 md:grid-cols-[80px_300px_1fr] items-start py-8 px-4 border-b border-borderLine hover:bg-surfaceCard/30 hover:border-accentGreen transition-all duration-300">
+          <div class="text-xl font-mono text-textMuted group-hover:text-accentGreen transition-colors duration-300 mb-2 md:mb-0">
+            01
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2 md:mb-0">
+            On-Site Treatment
+          </h3>
+          <p class="text-sm text-textSecondary leading-relaxed md:pl-8">
+            We process at your location. No waste transportation. No carbon footprint from diesel trucking. No risk of illegal dumping en route.
+          </p>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="why-us-row group grid grid-cols-1 md:grid-cols-[80px_300px_1fr] items-start py-8 px-4 border-b border-borderLine hover:bg-surfaceCard/30 hover:border-accentGreen transition-all duration-300">
+          <div class="text-xl font-mono text-textMuted group-hover:text-accentGreen transition-colors duration-300 mb-2 md:mb-0">
+            02
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2 md:mb-0">
+            You Receive Value Back
+          </h3>
+          <p class="text-sm text-textSecondary leading-relaxed md:pl-8">
+            You are not just paying for emptying. You get biochar and treated water — usable circular outputs generated from your own waste.
+          </p>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="why-us-row group grid grid-cols-1 md:grid-cols-[80px_300px_1fr] items-start py-8 px-4 border-b border-borderLine hover:bg-surfaceCard/30 hover:border-accentGreen transition-all duration-300">
+          <div class="text-xl font-mono text-textMuted group-hover:text-accentGreen transition-colors duration-300 mb-2 md:mb-0">
+            03
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2 md:mb-0">
+            Backed by Real R&D
+          </h3>
+          <p class="text-sm text-textSecondary leading-relaxed md:pl-8">
+            Ecozza Green is powered by Wetcoal Pvt Ltd — with proven academic, scientific, and operational expertise in industrial sludge treatment and biochar conversion.
+          </p>
+        </div>
+
+        <!-- Row 4 -->
+        <div class="why-us-row group grid grid-cols-1 md:grid-cols-[80px_300px_1fr] items-start py-8 px-4 border-b border-borderLine hover:bg-surfaceCard/30 hover:border-accentGreen transition-all duration-300">
+          <div class="text-xl font-mono text-textMuted group-hover:text-accentGreen transition-colors duration-300 mb-2 md:mb-0">
+            04
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2 md:mb-0">
+            Carbon Credit Ready
+          </h3>
+          <p class="text-sm text-textSecondary leading-relaxed md:pl-8">
+            Every job we complete permanently sequesters carbon in biochar and diverts organic waste from landfills. We are actively working toward Verra-certified carbon credit registration.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7 — ABOUT WETCOAL -->
+  <section id="about-wetcoal" class="relative py-24 bg-bgSecondary overflow-hidden border-t border-borderLine">
+    <!-- Faded watermark background letter "W" -->
+    <div class="absolute -left-12 -bottom-24 text-[26rem] md:text-[38rem] font-bold text-bgPrimary select-none pointer-events-none z-0 opacity-40 leading-none font-mono">
+      W
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Content -->
+        <div>
+          <div class="text-xs font-mono text-accentGreen uppercase tracking-widest mb-4">// THE SCIENCE BEHIND IT</div>
+          <h2 class="text-3xl md:text-5xl font-extrabold text-white leading-tight mb-6 animate-reveal">
+            Built on Years of<br>Sludge Science.
+          </h2>
+          <p class="text-base text-textSecondary leading-relaxed mb-8">
+            Ecozza Green is not a new idea built overnight. It is the field extension of Wetcoal Pvt Ltd — a waste technology company with deep research and operational experience in converting STP sludge into industrial-grade biochar. The same proven chemical engineering process, the same biochar carbon-fixation expertise, now mobilised and brought directly to septic tanks across India. What worked at scale in sewage treatment plants is now available at your doorstep.
+          </p>
+          <div class="flex flex-wrap gap-4 text-xs font-mono text-textMuted">
+            <span class="px-3.5 py-1.5 rounded bg-bgPrimary border border-borderLine">Wetcoal Pvt Ltd</span>
+            <span class="px-3.5 py-1.5 rounded bg-bgPrimary border border-borderLine">Ahmedabad, Gujarat</span>
+            <span class="px-3.5 py-1.5 rounded bg-bgPrimary border border-borderLine">Est. in Waste Tech</span>
+          </div>
+        </div>
+
+        <!-- Decorative visual grid block -->
+        <div class="hidden lg:grid grid-cols-2 gap-4 relative">
+          <div class="absolute -inset-4 bg-accentGreen/5 rounded-xl blur-xl select-none pointer-events-none"></div>
+          
+          <div class="bg-surfaceCard/60 border border-borderLine rounded p-6 z-10">
+            <div class="text-accentGreen text-lg font-mono mb-2">01 / Pyrolysis</div>
+            <p class="text-xs text-textSecondary leading-relaxed">
+              Thermal treatment in sub-stoichiometric oxygen conditions, locking raw carbon into stable biological matrixes.
+            </p>
+          </div>
+
+          <div class="bg-surfaceCard/60 border border-borderLine rounded p-6 z-10 mt-6">
+            <div class="text-accentGreen text-lg font-mono mb-2">02 / Sanitization</div>
+            <p class="text-xs text-textSecondary leading-relaxed">
+              Temperatures above 450°C destroy all pathogens, bacteria, drug residues, and trace chemical micro-pollutants.
+            </p>
+          </div>
+
+          <div class="bg-surfaceCard/60 border border-borderLine rounded p-6 z-10 -mt-6">
+            <div class="text-accentGreen text-lg font-mono mb-2">03 / Dewatering</div>
+            <p class="text-xs text-textSecondary leading-relaxed">
+              Advanced mechanical separation filters solids with micro-mesh precision, ensuring low-turbidity input water feed.
+            </p>
+          </div>
+
+          <div class="bg-surfaceCard/60 border border-borderLine rounded p-6 z-10">
+            <div class="text-accentGreen text-lg font-mono mb-2">04 / Reclamation</div>
+            <p class="text-xs text-textSecondary leading-relaxed">
+              Multi-stage media filtration clarifies recovered liquid effluent to comply with environmental irrigation standards.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8 — BOOK ASSESSMENT (CONTACT) -->
+  <section id="contact" class="relative py-24 bg-bgPrimary overflow-hidden border-t border-borderLine bg-glow-radial">
+    <div class="relative z-10 max-w-3xl mx-auto px-6">
+      
+      <!-- Section tags -->
+      <div class="text-center mb-12">
+        <div class="text-xs font-mono text-accentGreen uppercase tracking-widest mb-4">// GET STARTED</div>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-white leading-tight mb-4 animate-reveal">
+          Book Your Free<br>Site Assessment.
+        </h2>
+        <p class="text-textSecondary text-sm md:text-base">
+          Our team will call you within 24 hours. No commitment required.
+        </p>
+      </div>
+
+      <!-- Form Container Card -->
+      <div id="assessment-form-card" class="bg-bgSecondary border border-borderLine rounded-lg p-8 md:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+        <form id="assessment-form" class="space-y-6">
+          <!-- Full Name -->
+          <div>
+            <label for="name" class="block text-xs font-mono text-textSecondary uppercase tracking-wider mb-2">Full Name</label>
+            <input type="text" id="name" required placeholder="John Doe" 
+              class="w-full px-4 py-3 rounded bg-surfaceCard border border-borderLine text-white placeholder-textMuted input-focus-glow transition-all duration-200">
+          </div>
+
+          <!-- Phone & City -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="phone" class="block text-xs font-mono text-textSecondary uppercase tracking-wider mb-2">Phone Number</label>
+              <input type="tel" id="phone" required placeholder="+91 XXXXX XXXXX" 
+                class="w-full px-4 py-3 rounded bg-surfaceCard border border-borderLine text-white placeholder-textMuted input-focus-glow transition-all duration-200">
+            </div>
+            <div>
+              <label for="city" class="block text-xs font-mono text-textSecondary uppercase tracking-wider mb-2">City</label>
+              <input type="text" id="city" required placeholder="Ahmedabad" 
+                class="w-full px-4 py-3 rounded bg-surfaceCard border border-borderLine text-white placeholder-textMuted input-focus-glow transition-all duration-200">
+            </div>
+          </div>
+
+          <!-- Property Type -->
+          <div>
+            <label for="property-type" class="block text-xs font-mono text-textSecondary uppercase tracking-wider mb-2">Property Type</label>
+            <div class="relative">
+              <select id="property-type" required
+                class="w-full px-4 py-3 rounded bg-surfaceCard border border-borderLine text-white input-focus-glow transition-all duration-200 appearance-none cursor-pointer">
+                <option value="" disabled selected class="text-textMuted">Select your property type...</option>
+                <option value="Residential">Residential / Bungalow</option>
+                <option value="Housing Society">Housing Society / Apartments</option>
+                <option value="Commercial">Commercial Property</option>
+                <option value="Institution">School / Hospital / Institution</option>
+                <option value="Other">Other</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-textSecondary">
+                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div>
+            <label for="message" class="block text-xs font-mono text-textSecondary uppercase tracking-wider mb-2">Message (Optional)</label>
+            <textarea id="message" rows="4" placeholder="Any specific details about your tank or location..." 
+              class="w-full px-4 py-3 rounded bg-surfaceCard border border-borderLine text-white placeholder-textMuted input-focus-glow transition-all duration-200 resize-none"></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="w-full py-4 px-6 bg-accentGreen text-bgPrimary font-bold rounded flex items-center justify-center space-x-2 transition-all duration-300 shadow-[0_0_15px_rgba(74,222,128,0.2)] hover:shadow-[0_0_25px_rgba(74,222,128,0.5)] active:scale-[0.99] select-none">
+            <span>Request Assessment</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+
+        <!-- Success State (Hidden by default) -->
+        <div id="form-success-state" class="hidden text-center py-8">
+          <div class="success-checkmark">
+            <i data-lucide="check" class="w-8 h-8 text-accentGreen"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-2">Assessment Requested.</h3>
+          <p class="text-textSecondary text-sm mb-6">
+            We will call <span id="success-phone" class="text-white font-medium">your number</span> within 24 hours.
+          </p>
+          <div class="inline-block px-4 py-2 bg-surfaceCard border border-borderLine rounded text-xs font-mono text-textPrimary">
+            Reference ID: <span id="success-ref-id" class="text-accentGreen">EZ-890214</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="flex flex-col sm:flex-row justify-center items-center space-y-2 sm:space-y-0 sm:space-x-8 mt-12 text-xs font-mono text-textMuted select-none">
+        <span class="flex items-center space-x-1.5">
+          <span class="text-accentGreen">⚡</span>
+          <span>Response within 24 hours</span>
+        </span>
+        <span class="hidden sm:inline text-borderLine">•</span>
+        <span class="flex items-center space-x-1.5">
+          <span class="text-accentGreen">🔒</span>
+          <span>Data never shared</span>
+        </span>
+        <span class="hidden sm:inline text-borderLine">•</span>
+        <span class="flex items-center space-x-1.5">
+          <span class="text-accentGreen">✓</span>
+          <span>Zero obligation</span>
+        </span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#080808] border-t border-borderLine relative z-10">
+    <div class="max-w-7xl mx-auto px-6 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+        <!-- Brand -->
+        <div class="flex flex-col justify-between">
+          <div>
+            <div class="text-xl font-bold text-white tracking-tight mb-2">
+              Ecozza<span class="text-accentGreen">Green</span>
+            </div>
+            <div class="text-xs font-mono text-textMuted tracking-wider uppercase">
+              A Wetcoal Pvt Ltd Initiative
+            </div>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div class="flex items-center md:justify-center">
+          <nav class="flex flex-wrap gap-x-8 gap-y-4 text-xs font-mono text-textMuted">
+            <a href="#" class="hover:text-white transition-colors duration-200">Home</a>
+            <a href="#solution" class="hover:text-white transition-colors duration-200">Solution</a>
+            <a href="#process" class="hover:text-white transition-colors duration-200">Process</a>
+            <a href="#contact" class="hover:text-white transition-colors duration-200">Contact</a>
+          </nav>
+        </div>
+
+        <!-- Location -->
+        <div class="flex flex-col md:items-end justify-center text-xs font-mono text-textMuted space-y-1">
+          <div>Ahmedabad, India</div>
+          <div>contact@ecozzagreen.in</div>
+        </div>
+      </div>
+
+      <!-- Bottom Credits -->
+      <div class="pt-8 border-t border-borderLine text-center text-[10px] font-mono text-textMuted">
+        © 2026 Ecozza Green | Wetcoal Pvt Ltd | All Rights Reserved
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script file load -->
+  <script src="script.js"></script>
+</body>
+</html>
